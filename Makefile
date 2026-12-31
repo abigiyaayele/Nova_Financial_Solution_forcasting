@@ -1,7 +1,7 @@
 PYTHON ?= python3
 BIN := .venv/bin
 
-.PHONY: setup pipeline analyse forecast test lint clean
+.PHONY: setup pipeline analyse forecast dashboard test lint clean
 
 setup:            ## Create the environment
 	$(PYTHON) -m venv .venv
@@ -15,6 +15,9 @@ analyse:          ## Repeat the analysis without downloading or rescoring
 
 forecast:         ## Print the forecasts from the saved model
 	$(BIN)/nova forecast
+
+dashboard:        ## Open the dashboard (needs a finished pipeline)
+	$(BIN)/streamlit run dashboard.py
 
 test:
 	$(BIN)/pytest --cov=nova --cov-report=term-missing
