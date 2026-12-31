@@ -59,5 +59,6 @@ def config(tmp_path_factory) -> Config:
     """The real settings, moved to a temporary folder and to the invented years."""
     settings = copy.deepcopy(load_config("configs/default.yaml").settings)
     settings["forecast"] |= {"development_years": [2012, 2013], "test_years": [2014, 2015, 2016]}
+    settings["forecast"]["min_stocks"] = 3
     settings["backtest"]["names_per_side"] = 3
     return Config(root=tmp_path_factory.mktemp("project"), settings=settings)
