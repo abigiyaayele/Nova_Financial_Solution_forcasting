@@ -24,7 +24,8 @@ def build_dataset(config: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     first, last = pd.Timestamp(data["start"]).year, pd.Timestamp(data["end"]).year
     coverage = news.coverage_by_year(articles)
     # Some candidates have incomplete prices, so fetch more than are needed.
-    candidates = news.rank_candidates(coverage, universe, first, last)[: universe["size"] * 3 // 2]
+    ranked = news.rank_candidates(coverage, universe, first, last)
+    candidates = ranked[: universe["size"] + 30]
     download.download_prices(f"{data['base_url']}/{data['prices_path']}", candidates,
                              raw / "prices")
     panel, checks = prices.load_panel(raw / "prices", candidates, universe["size"],
@@ -52,8 +53,7 @@ def build_dataset(config: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
         "news_publishers": int(source["publisher"].nunique()),
         "share_with_time": float(source["has_time"].mean()),
         "repeats_removed": len(source) - len(articles),
-        "tickers_covered_every_year": len(
-            news.rank_candidates(coverage, universe, first, last)),
+        "tickers_covered_every_year": len(ranked),
         "universe": sorted(tickers),
         "universe_articles": len(selected),
         "universe_roundup_share": float(selected["roundup"].mean()),
