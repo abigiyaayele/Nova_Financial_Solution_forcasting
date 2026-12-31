@@ -32,7 +32,7 @@ forecast:
   horizon: 5              # sessions in the volatility target
   development_years: [2013, 2014]   # used only to choose model settings
   test_years: [2015, 2016, 2017, 2018, 2019, 2020]
-  seed: 7
+  min_stocks: 10          # with news on a day, for a correlation across stocks
 
 risk:
   levels: [0.01, 0.05]

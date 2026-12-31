@@ -28,6 +28,9 @@ dependencies = [
 dashboard = ["streamlit>=1.40"]
 dev = ["mypy>=1.13", "nbconvert>=7.16", "ipykernel>=6.29", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
 
+[project.scripts]
+nova = "nova.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
