@@ -1,0 +1,43 @@
+# Every setting that changes a result lives here.
+
+data:
+  dir: data
+  # FNSPID on Hugging Face, pinned to one revision so the input cannot change.
+  # Its first 1,407,328 news rows are the raw_analyst_ratings.csv file that the
+  # original notebooks used.
+  base_url: https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/bf9189c41527198897d1af3e17b1a0095279fc45
+  news_path: Stock_news/All_external.csv
+  news_bytes: 331521000
+  news_rows: 1407328
+  prices_path: Stock_price/full_history.zip
+  start: "2010-01-01"
+  end: "2020-06-11"
+
+universe:
+  size: 60
+  # Stocks are ranked by article count in years before any forecast is scored.
+  rank_years: [2010, 2012]
+  min_articles_per_year: 24
+  min_articles_final_year: 10
+  min_sessions: 2620
+  # Funds have no analyst ratings or earnings.
+  exclude: [XLF, EWZ, XLE, EWJ, XRT, IWM, IBB, QQQ, GLD, EWU, EWP, EWI]
+
+sentiment:
+  finbert_url: https://huggingface.co/Xenova/finbert/resolve/8f269abebfdd9009d7d9b5e96af7e5c6bfe50b20
+  batch_size: 64
+  max_tokens: 64
+
+forecast:
+  horizon: 5              # sessions in the volatility target
+  development_years: [2013, 2014]   # used only to choose model settings
+  test_years: [2015, 2016, 2017, 2018, 2019, 2020]
+  seed: 7
+
+risk:
+  levels: [0.01, 0.05]
+  history: 250
+
+backtest:
+  names_per_side: 10
+  cost_bps: 5             # per trade, so one round trip costs twice this

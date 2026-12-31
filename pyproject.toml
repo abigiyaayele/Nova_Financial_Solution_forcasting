@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova"
+version = "1.0.0"
+description = "Does financial news improve stock return and volatility forecasts?"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.4",
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "statsmodels>=0.14.4",
+    "tokenizers>=0.20,<1",
+    "vaderSentiment>=3.3.2",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40"]
+dev = ["mypy>=1.13", "nbconvert>=7.16", "ipykernel>=6.29", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks/archive"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY"]
+
+[tool.mypy]
+files = ["src/nova"]
+ignore_missing_imports = true
+check_untyped_defs = true
