@@ -28,7 +28,7 @@ def trees(num_leaves: int = 15, n_estimators: int = 300, seed: int = 7) -> lgb.L
     return lgb.LGBMRegressor(
         num_leaves=num_leaves, n_estimators=n_estimators, learning_rate=0.03,
         min_child_samples=500, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
-        random_state=seed, deterministic=True, force_row_wise=True, n_jobs=4, verbose=-1)
+        random_state=seed, deterministic=True, force_row_wise=True, verbose=-1)
 
 
 @dataclass(frozen=True)
