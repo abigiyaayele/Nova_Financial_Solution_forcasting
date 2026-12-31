@@ -1,8 +1,10 @@
 import json
 import shutil
+from pathlib import Path
 
 import pandas as pd
 import pytest
+import yaml
 
 from nova import cli, serve
 from nova.config import load_config
@@ -63,3 +65,24 @@ def test_an_incomplete_config_is_refused(tmp_path):
     (tmp_path / "bad.yaml").write_text("data: {}\n")
     with pytest.raises(ValueError, match="missing these sections"):
         load_config(tmp_path / "bad.yaml")
+
+
+def test_the_dashboard_shows_a_forecast_and_the_results(results, market, config, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    app_file = str(Path("dashboard.py").resolve())
+    (config.root / "configs").mkdir()
+    (config.root / "configs" / "default.yaml").write_text(yaml.safe_dump(config.settings))
+    market[1].to_parquet(config.data_dir / "processed" / "news.parquet")
+    monkeypatch.chdir(config.root)
+    app = AppTest.from_file(app_file, default_timeout=60).run()
+    assert not app.exception
+    app.selectbox[0].select("S03").run()
+    expected = cli.show_forecast(config, ["S03"]).iloc[0]["volatility_pct"]
+    assert app.metric[0].value == f"{expected:.0f}%"
+
+    (config.models_dir / "volatility.joblib").rename(config.root / "moved")
+    try:
+        assert "make pipeline" in app.run().info[0].value
+    finally:
+        (config.root / "moved").rename(config.models_dir / "volatility.joblib")
